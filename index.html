@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для моей любимой ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,serif;
+ color:#8b315b;
+ text-align:center;
+ background:linear-gradient(135deg,#ffd1e3,#ff9fc5,#ffe0eb);
+ overflow-x:hidden;
+}
+.hearts{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+.heart{
+ position:absolute;
+ bottom:-50px;
+ animation:float 9s linear infinite;
+ opacity:.6;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+main{
+ position:relative;
+ z-index:1;
+ padding:35px 18px;
+}
+h1{
+ font-size:36px;
+ color:#c02c70;
+ text-shadow:2px 2px 8px white;
+}
+.love{
+ font-size:35px;
+ color:#e52d78;
+ letter-spacing:4px;
+ margin:25px 0;
+}
+.envelope{
+ background:#fff0f6;
+ border:2px solid white;
+ border-radius:22px;
+ padding:30px 18px;
+ max-width:440px;
+ margin:35px auto;
+ box-shadow:0 8px 30px #bd477766;
+}
+button{
+ border:0;
+ border-radius:30px;
+ padding:16px 27px;
+ background:#e83e83;
+ color:white;
+ font-size:18px;
+ cursor:pointer;
+}
+#letter{
+ display:none;
+ max-width:600px;
+ margin:25px auto;
+ padding:25px 20px;
+ background:#fff5f8;
+ border-radius:22px;
+ box-shadow:0 8px 30px #bd477766;
+ font-size:18px;
+ line-height:1.8;
+ text-align:left;
+}
+#letter h2{text-align:center;color:#d52e78}
+.date{
+ text-align:center;
+ color:#d52e78;
+ font-size:21px;
+ margin-top:30px;
+}
+footer{padding:25px;font-size:23px}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main>
+<div class="love">I LOVE YOU ❤️</div>
+<h1>Привет, моя женушка! 💗</h1>
+<div class="envelope">
+ <div style="font-size:65px">💌</div>
+ <h2>Для моей любимой</h2>
+ <p>У меня есть кое-что особенное для тебя...</p>
+ <button onclick="openLetter()">Открыть моё письмо ❤️</button>
+</div>
+<div id="letter">
+<h2>Моя любимая девочка ❤️</h2>
+
+Я даже не знаю, с чего правильно начать, потому что
+словами очень сложно передать всё то, что я чувствую
+к тебе.
+
+Спасибо тебе за этот год. За целый год, который стал
+самым лучшим годом в моей жизни. Я никогда не думал,
+что один человек сможет подарить столько счастья,
+тепла и эмоций.
+
+Спасибо, что ты появилась в моей жизни. Спасибо,
+что любишь меня, что терпишь мой характер, мои
+капризы, мои иногда глупые слова и поступки.
+Спасибо, что остаёшься рядом даже тогда, когда
+бывает непросто.
+
+Спасибо за каждое твоё сообщение, за каждое доброе
+слово, за каждую улыбку и за все моменты, которые
+мы пережили вместе. Даже когда нас разделяет
+расстояние, ты всё равно остаёшься самым близким
+мне человеком.
+
+Я хочу, чтобы ты знала: ты для меня не просто
+девушка. Ты мой родной человек, моя радость,
+моё счастье и та, ради которой хочется становиться
+лучше с каждым днём.
+
+Я очень ценю всё, что ты для меня делаешь.
+Ценю твоё терпение, твою заботу, твою любовь
+и то, что ты просто есть в моей жизни.
+
+Прости меня за моменты, когда я бываю неправ.
+Я не идеальный, но мои чувства к тебе настоящие.
+Я хочу учиться понимать тебя ещё лучше, беречь
+тебя и делать всё, чтобы ты улыбалась чаще.
+
+Я обещаю стараться делать тебя счастливой.
+Обещаю не переставать радовать тебя, поддерживать
+и показывать, насколько сильно ты мне дорога.
+
+Я мечтаю о том дне, когда расстояние между нами
+исчезнет и я смогу просто обнять тебя, посмотреть
+тебе в глаза и сказать всё это лично.
+
+Спасибо за наш первый год, моя любимая.
+Я бы снова выбрал тебя. И ещё раз. И тысячу раз.
+
+<div class="date">
+❤️ 01.12.2025 — 01.12.2026 ❤️
+<br>
+Один год вместе
+</div>
+
+<h2 style="text-align:center;margin-top:35px">
+Это только первый год нашей истории... 💍
+</h2>
+<p style="text-align:center">
+Я тебя очень сильно люблю, моя женушка! ❤️
+</p>
+</div>
+</main>
+<footer>Навсегда твой ❤️</footer>
+<script>
+function openLetter(){
+ document.getElementById('letter').style.display='block';
+ document.querySelector('.envelope').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+const box=document.getElementById('hearts');
+for(let i=0;i<30;i++){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent='❤️';
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDelay=Math.random()*9+'s';
+ h.style.animationDuration=(6+Math.random()*7)+'s';
+ h.style.fontSize=(14+Math.random()*20)+'px';
+ box.appendChild(h);
+}
+</script>
+</body>
+</html>
